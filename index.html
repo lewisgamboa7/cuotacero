@@ -10,170 +10,178 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #f4f6fb;
-      color: #0f172a;
+      background-color: #FAF8F5;
+      color: #0F0F0F;
     }
-    .card-gradient {
-      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 48%, #312e81 100%);
+    .nb-card {
+      background-color: #FFFFFF;
+      border: 2px solid #0F0F0F;
+      box-shadow: 4px 4px 0px #0F0F0F;
+      border-radius: 18px;
     }
-    .card-shine {
-      background: radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.25), transparent 45%),
-                  radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.2), transparent 50%);
+    .nb-card-sm {
+      background-color: #FFFFFF;
+      border: 2px solid #0F0F0F;
+      box-shadow: 3px 3px 0px #0F0F0F;
+      border-radius: 14px;
+    }
+    .nb-btn {
+      border: 2px solid #0F0F0F;
+      box-shadow: 3px 3px 0px #0F0F0F;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+    .nb-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px #0F0F0F;
+    }
+    .nb-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #0F0F0F;
+    }
+    .nb-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: 1px 1px 0px #0F0F0F;
+    }
+    .nb-input {
+      border: 2px solid #0F0F0F;
+      background-color: #FFFFFF;
+      box-shadow: 2px 2px 0px #0F0F0F;
+      transition: box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .nb-input:focus {
+      outline: none;
+      box-shadow: 4px 4px 0px #0F0F0F;
+      transform: translate(-1px, -1px);
     }
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
     .dot-step {
-      transition: transform 0.15s ease, background-color 0.2s ease;
+      border: 1.5px solid #0F0F0F;
+      transition: transform 0.12s ease, background-color 0.18s ease;
     }
     .dot-step:hover {
-      transform: scale(1.18);
-    }
-    @keyframes pulsePop {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.06); }
-      100% { transform: scale(1); }
-    }
-    .pop-animate {
-      animation: pulsePop 0.25s ease-out;
+      transform: scale(1.16);
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
+<body class="min-h-screen antialiased selection:bg-yellow-300 selection:text-slate-950">
 
-  <!-- Top Navigation -->
-  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-      <div class="flex items-center gap-2.5">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 text-white shadow-sm">
-          <i data-lucide="credit-card" class="h-5 w-5"></i>
+  <!-- Clean Top Navigation -->
+  <header class="sticky top-0 z-30 border-b-2 border-[#0F0F0F] bg-[#FAF8F5]/95 backdrop-blur-sm">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="nb-btn flex h-11 w-11 items-center justify-center rounded-xl bg-[#FACC15] text-[#0F0F0F]">
+          <i data-lucide="credit-card" class="h-5 w-5 stroke-[2.4]"></i>
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-base font-bold tracking-tight text-slate-900 sm:text-lg">CuotaCero</h1>
-            <span class="hidden rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200 sm:inline-block">0% Interés</span>
+            <h1 class="text-lg font-black tracking-tight text-[#0F0F0F] sm:text-xl">CuotaCero</h1>
+            <span class="rounded-full border-2 border-[#0F0F0F] bg-[#4ADE80] px-2.5 py-0.5 text-[11px] font-extrabold text-[#0F0F0F]">0% Interés</span>
           </div>
-          <p class="text-xs text-slate-500">Control inteligente de cuotas sin intereses</p>
+          <p class="text-xs font-medium text-slate-600">Tus compras a cuotas, claras y sin enredos</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button id="btnExportCsv" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 active:scale-95" title="Descargar en CSV para Excel">
-          <i data-lucide="download" class="h-3.5 w-3.5"></i>
-          <span class="hidden sm:inline">Exportar CSV</span>
-        </button>
-        <button id="btnOpenResetModal" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 shadow-sm transition hover:bg-slate-50 active:scale-95" title="Restaurar datos de ejemplo">
-          <i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i>
-          <span class="hidden sm:inline">Ejemplo</span>
-        </button>
-        <button id="btnFocusForm" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-indigo-700 active:scale-95">
-          <i data-lucide="plus" class="h-4 w-4"></i>
-          <span>Nueva Compra</span>
-        </button>
-      </div>
+      <button id="btnOpenNewModal" type="button" class="nb-btn inline-flex items-center gap-2 rounded-xl bg-[#FACC15] px-4 py-2.5 text-xs font-extrabold text-[#0F0F0F] sm:text-sm">
+        <i data-lucide="plus" class="h-4 w-4 stroke-[2.8]"></i>
+        <span>Nueva Compra</span>
+      </button>
     </div>
   </header>
 
-  <main class="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
+  <main class="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6">
 
-    <!-- Hero Dashboard: Virtual Card + KPI Summary + Chart -->
+    <!-- Hero Dashboard: Virtual Card + Compact KPIs + Chart -->
     <section class="grid grid-cols-1 gap-5 lg:grid-cols-12">
 
       <!-- Virtual Credit Card -->
       <div class="lg:col-span-5">
-        <div class="card-gradient relative flex h-full flex-col justify-between overflow-hidden rounded-3xl p-6 text-white shadow-xl">
-          <div class="card-shine pointer-events-none absolute inset-0"></div>
+        <div class="nb-card relative flex h-full flex-col justify-between overflow-hidden bg-[#18181B] p-6 text-white">
+          <!-- Subtle decorative geometric accents -->
+          <div class="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-[#FACC15]/20"></div>
+          <div class="pointer-events-none absolute -bottom-10 -left-8 h-36 w-36 rounded-full bg-[#4ADE80]/15"></div>
 
           <div class="relative z-10 flex items-start justify-between">
             <div>
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-medium text-emerald-300 backdrop-blur-sm">
-                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                Comercios Aliados · 0% Interés
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-2.5 py-1 text-[11px] font-bold text-[#4ADE80]">
+                <span class="h-2 w-2 rounded-full bg-[#4ADE80]"></span>
+                Comercios Aliados · 0%
               </span>
-              <p class="mt-3 text-xs font-medium uppercase tracking-wider text-indigo-200">Total que debes hoy</p>
-              <p id="heroTotalDebt" class="tabular-nums mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">$0</p>
+              <p class="mt-3 text-xs font-bold uppercase tracking-wider text-zinc-400">Total que debes hoy</p>
+              <p id="heroTotalDebt" class="tabular-nums mt-1 text-3xl font-black tracking-tight text-white sm:text-4xl">$0</p>
             </div>
-            <div class="flex h-10 w-14 items-center justify-center rounded-lg bg-white/10 backdrop-blur-sm">
-              <i data-lucide="wifi" class="h-5 w-5 rotate-90 text-indigo-200"></i>
+            <div class="flex h-10 w-12 items-center justify-center rounded-xl border border-white/20 bg-white/10">
+              <i data-lucide="wifi" class="h-5 w-5 rotate-90 text-[#FACC15]"></i>
             </div>
           </div>
 
           <div class="relative z-10 my-5 space-y-2">
-            <div class="flex items-center justify-between text-xs">
-              <span class="text-indigo-200">Progreso global de tus compras</span>
-              <span id="heroProgressPct" class="tabular-nums font-bold text-emerald-300">0%</span>
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span class="text-zinc-300">Progreso global</span>
+              <span id="heroProgressPct" class="tabular-nums font-extrabold text-[#FACC15]">0%</span>
             </div>
-            <div class="h-2.5 w-full overflow-hidden rounded-full bg-white/15">
-              <div id="heroProgressBar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-sky-400 transition-all duration-500" style="width: 0%"></div>
+            <div class="h-3.5 w-full overflow-hidden rounded-full border border-white/25 bg-zinc-800 p-0.5">
+              <div id="heroProgressBar" class="h-full rounded-full bg-[#4ADE80] transition-all duration-500" style="width: 0%"></div>
             </div>
-            <div class="flex justify-between text-[11px] text-indigo-200/90">
+            <div class="flex justify-between text-[11px] text-zinc-300">
               <span>Pagado: <strong id="heroTotalPaid" class="tabular-nums text-white">$0</strong></span>
-              <span>Total compras: <strong id="heroTotalOriginal" class="tabular-nums text-white">$0</strong></span>
+              <span>Total: <strong id="heroTotalOriginal" class="tabular-nums text-white">$0</strong></span>
             </div>
           </div>
 
           <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-4">
             <div>
-              <p class="text-[11px] uppercase tracking-wider text-indigo-200">Cuota mensual total</p>
-              <p id="heroMonthlyDue" class="tabular-nums text-xl font-bold text-white">$0 <span class="text-xs font-normal text-indigo-200">/ mes</span></p>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Cuota mensual total</p>
+              <p id="heroMonthlyDue" class="tabular-nums text-xl font-black text-white">$0 <span class="text-xs font-medium text-zinc-400">/ mes</span></p>
             </div>
-            <button id="btnPayAllMonth" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-bold text-slate-950 shadow-md transition hover:bg-emerald-400 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40">
-              <i data-lucide="check-check" class="h-4 w-4"></i>
+            <button id="btnPayAllMonth" type="button" class="nb-btn inline-flex items-center gap-1.5 rounded-xl bg-[#4ADE80] px-3.5 py-2 text-xs font-extrabold text-[#0F0F0F]">
+              <i data-lucide="check-check" class="h-4 w-4 stroke-[2.4]"></i>
               <span>Pagar 1 cuota a todos</span>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- KPI Cards & Mini Chart -->
+      <!-- Compact KPIs (Pendientes + Completados) & Chart -->
       <div class="flex flex-col gap-4 lg:col-span-7">
-        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-medium text-slate-500">Pendientes</span>
-              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
-                <i data-lucide="clock" class="h-4 w-4"></i>
-              </span>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="nb-card-sm flex items-center justify-between p-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wide text-slate-500">Pendientes</span>
+              <p id="kpiPendingCount" class="tabular-nums mt-1 text-3xl font-black text-[#0F0F0F]">0</p>
+              <p class="text-[11px] font-medium text-slate-500">compras activas</p>
             </div>
-            <p id="kpiPendingCount" class="tabular-nums mt-2 text-2xl font-bold text-slate-900">0</p>
-            <p class="mt-0.5 text-[11px] text-slate-500">compras activas</p>
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#0F0F0F] bg-[#FDE68A] text-[#0F0F0F]">
+              <i data-lucide="clock" class="h-5 w-5 stroke-[2.2]"></i>
+            </div>
           </div>
 
-          <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-medium text-slate-500">Cuotas que debes</span>
-              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
-                <i data-lucide="layers" class="h-4 w-4"></i>
-              </span>
+          <div class="nb-card-sm flex items-center justify-between p-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wide text-slate-500">Completados</span>
+              <p id="kpiCompletedCount" class="tabular-nums mt-1 text-3xl font-black text-[#0F0F0F]">0</p>
+              <p class="text-[11px] font-medium text-slate-500">productos saldados</p>
             </div>
-            <p id="kpiRemainingInstallments" class="tabular-nums mt-2 text-2xl font-bold text-slate-900">0</p>
-            <p class="mt-0.5 text-[11px] text-slate-500">cuotas por pagar</p>
-          </div>
-
-          <div class="col-span-2 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:col-span-1">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-medium text-slate-500">Completados</span>
-              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
-                <i data-lucide="award" class="h-4 w-4"></i>
-              </span>
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#0F0F0F] bg-[#4ADE80] text-[#0F0F0F]">
+              <i data-lucide="award" class="h-5 w-5 stroke-[2.2]"></i>
             </div>
-            <p id="kpiCompletedCount" class="tabular-nums mt-2 text-2xl font-bold text-slate-900">0</p>
-            <p class="mt-0.5 text-[11px] text-slate-500">productos saldados</p>
           </div>
         </div>
 
         <!-- Chart Container -->
-        <div class="flex-1 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
+        <div class="nb-card flex-1 p-4">
           <div class="mb-2 flex items-center justify-between">
             <div>
-              <h2 class="text-sm font-bold text-slate-800">Distribución de deuda por producto</h2>
-              <p class="text-xs text-slate-500">Compara lo pagado frente al saldo pendiente (0% interés)</p>
+              <h2 class="text-sm font-extrabold text-[#0F0F0F]">Distribución de deuda por producto</h2>
+              <p class="text-xs font-medium text-slate-500">Lo pagado frente al saldo pendiente (0% interés)</p>
             </div>
-            <span class="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">COP $</span>
+            <span class="rounded-lg border-2 border-[#0F0F0F] bg-[#FAF8F5] px-2.5 py-0.5 text-[11px] font-extrabold text-[#0F0F0F]">COP $</span>
           </div>
           <div class="relative h-44 w-full">
             <canvas id="debtChart"></canvas>
@@ -182,181 +190,177 @@
       </div>
     </section>
 
-    <!-- Main Workspace: Add Form + List/Table -->
-    <section class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <!-- Full-Width Clean Purchases Workspace -->
+    <section class="space-y-4">
 
-      <!-- Formulated Calculator & Add Purchase Panel -->
-      <aside id="formPanel" class="lg:col-span-4">
-        <div class="sticky top-20 rounded-3xl border border-slate-200/90 bg-white p-5 shadow-sm">
-          <div class="mb-4 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-                <i data-lucide="calculator" class="h-4 w-4"></i>
-              </span>
-              <div>
-                <h2 id="formTitle" class="text-base font-bold text-slate-900">Agregar compra</h2>
-                <p class="text-xs text-slate-500">Cálculo automático sin intereses</p>
-              </div>
-            </div>
-            <button id="btnCancelEdit" type="button" class="hidden rounded-lg px-2 py-1 text-xs font-semibold text-slate-500 hover:bg-slate-100">Cancelar</button>
-          </div>
-
-          <form id="purchaseForm" class="space-y-4">
-            <input type="hidden" id="editId" value="" />
-
-            <div>
-              <label for="inputProduct" class="mb-1 block text-xs font-semibold text-slate-700">Producto o compra</label>
-              <input id="inputProduct" type="text" required maxlength="60" placeholder="Ej: Televisor, iPhone, Tenis..." class="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/20" />
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label for="inputCategory" class="mb-1 block text-xs font-semibold text-slate-700">Categoría</label>
-                <select id="inputCategory" class="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/20">
-                  <option value="💻 Tecnología">💻 Tecnología</option>
-                  <option value="🏠 Hogar">🏠 Hogar</option>
-                  <option value="👕 Ropa">👕 Ropa</option>
-                  <option value="✈️ Viajes">✈️ Viajes</option>
-                  <option value="🛒 Mercado">🛒 Mercado</option>
-                  <option value="✨ Otro">✨ Otro</option>
-                </select>
-              </div>
-              <div>
-                <label for="inputMerchant" class="mb-1 block text-xs font-semibold text-slate-700">Comercio (opcional)</label>
-                <input id="inputMerchant" type="text" maxlength="40" placeholder="Ej: Alkosto, Éxito..." class="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/20" />
-              </div>
-            </div>
-
-            <div>
-              <div class="mb-1 flex items-center justify-between">
-                <label for="inputTotal" class="text-xs font-semibold text-slate-700">Valor total del producto (COP)</label>
-                <button type="button" id="btnQuickMillion" class="text-[11px] font-semibold text-indigo-600 hover:underline">Ej: $1.000.000</button>
-              </div>
-              <div class="relative">
-                <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">$</span>
-                <input id="inputTotal" type="number" min="1000" step="any" required placeholder="1000000" class="tabular-nums w-full rounded-xl border border-slate-200 bg-slate-50/60 py-2.5 pl-8 pr-3.5 text-sm font-semibold text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/20" />
-              </div>
-            </div>
-
-            <div>
-              <div class="mb-1.5 flex items-center justify-between">
-                <label for="inputInstallments" class="text-xs font-semibold text-slate-700">Número de cuotas (0% interés)</label>
-                <span class="text-[11px] text-slate-400">Máx. 48</span>
-              </div>
-              <div class="mb-2 flex flex-wrap gap-1.5" id="quickInstallments">
-                <button type="button" data-q="3" class="q-pill rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 transition hover:border-indigo-300 hover:text-indigo-600">3</button>
-                <button type="button" data-q="6" class="q-pill rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 transition hover:border-indigo-300 hover:text-indigo-600">6</button>
-                <button type="button" data-q="12" class="q-pill rounded-lg border border-indigo-500 bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 transition">12</button>
-                <button type="button" data-q="18" class="q-pill rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 transition hover:border-indigo-300 hover:text-indigo-600">18</button>
-                <button type="button" data-q="24" class="q-pill rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 transition hover:border-indigo-300 hover:text-indigo-600">24</button>
-              </div>
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <input id="inputInstallments" type="number" min="1" max="48" value="12" required class="tabular-nums w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-2 text-sm font-semibold text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/20" />
-                  <span class="mt-1 block text-[11px] text-slate-400">Total cuotas</span>
-                </div>
-                <div>
-                  <input id="inputPaid" type="number" min="0" max="48" value="0" required class="tabular-nums w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-2 text-sm font-semibold text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/20" />
-                  <span class="mt-1 block text-[11px] text-slate-400">Cuotas ya pagadas</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Live Formulated Preview Box -->
-            <div class="rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50/90 to-emerald-50/60 p-4">
-              <div class="flex items-center justify-between text-xs font-semibold text-indigo-900">
-                <span>Resultado formulado (0% interés)</span>
-                <span class="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-emerald-700 shadow-sm">SIN INTERESES</span>
-              </div>
-              <div class="mt-2.5 flex items-baseline justify-between">
-                <span class="text-xs text-slate-600">Valor de cada cuota:</span>
-                <span id="previewInstallmentValue" class="tabular-nums text-xl font-extrabold text-indigo-700">$0</span>
-              </div>
-              <div class="mt-2 grid grid-cols-2 gap-2 border-t border-indigo-200/50 pt-2 text-xs">
-                <div>
-                  <span class="text-slate-500">Cuotas que debes:</span>
-                  <strong id="previewRemaining" class="tabular-nums ml-1 text-slate-900">12</strong>
-                </div>
-                <div class="text-right">
-                  <span class="text-slate-500">Saldo:</span>
-                  <strong id="previewBalance" class="tabular-nums ml-1 text-slate-900">$0</strong>
-                </div>
-              </div>
-            </div>
-
-            <button id="btnSubmitForm" type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 active:scale-[0.99]">
-              <i data-lucide="plus-circle" class="h-4 w-4"></i>
-              <span id="btnSubmitText">Guardar compra en mi lista</span>
-            </button>
-          </form>
-        </div>
-      </aside>
-
-      <!-- Purchases List & Formulated Table -->
-      <div class="space-y-4 lg:col-span-8">
-
-        <!-- Filter Bar & View Switcher -->
-        <div class="flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-          <!-- Status Tabs -->
-          <div class="flex items-center gap-1 rounded-xl bg-slate-100 p-1" role="tablist">
-            <button type="button" data-filter="pending" class="filter-tab rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-slate-900 shadow-sm transition">
-              Pendientes <span id="tabCountPending" class="ml-1 rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] text-amber-800">0</span>
-            </button>
-            <button type="button" data-filter="completed" class="filter-tab rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:text-slate-900">
-              Pagados <span id="tabCountCompleted" class="ml-1 rounded-full bg-emerald-100 px-1.5 py-0.5 text-[10px] text-emerald-800">0</span>
-            </button>
-            <button type="button" data-filter="all" class="filter-tab rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:text-slate-900">
-              Todos <span id="tabCountAll" class="ml-1 rounded-full bg-slate-200 px-1.5 py-0.5 text-[10px] text-slate-700">0</span>
-            </button>
-          </div>
-
-          <!-- Search + View Mode -->
-          <div class="flex items-center gap-2">
-            <div class="relative flex-1 sm:w-48">
-              <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"></i>
-              <input id="inputSearch" type="text" placeholder="Buscar producto..." class="w-full rounded-xl border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-3 text-xs text-slate-800 outline-none focus:border-indigo-500 focus:bg-white" />
-            </div>
-
-            <div class="flex items-center rounded-xl border border-slate-200 bg-slate-50 p-0.5">
-              <button id="btnViewCards" type="button" class="view-btn rounded-lg bg-white px-2.5 py-1.5 text-xs font-semibold text-indigo-600 shadow-sm transition" title="Vista creativa en tarjetas">
-                <i data-lucide="layout-grid" class="h-3.5 w-3.5"></i>
-              </button>
-              <button id="btnViewTable" type="button" class="view-btn rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-500 transition hover:text-slate-800" title="Vista tabla formulada">
-                <i data-lucide="table" class="h-3.5 w-3.5"></i>
-              </button>
-            </div>
-          </div>
+      <!-- Filter Bar & View Switcher -->
+      <div class="nb-card-sm flex flex-col gap-3 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-center gap-1.5" role="tablist">
+          <button type="button" data-filter="pending" class="filter-tab nb-btn rounded-xl bg-[#FACC15] px-3.5 py-1.5 text-xs font-extrabold text-[#0F0F0F]">
+            Pendientes <span id="tabCountPending" class="ml-1 rounded-full border border-[#0F0F0F] bg-white px-1.5 py-0.5 text-[10px]">0</span>
+          </button>
+          <button type="button" data-filter="completed" class="filter-tab rounded-xl border-2 border-transparent px-3.5 py-1.5 text-xs font-bold text-slate-600 transition hover:border-[#0F0F0F] hover:bg-white">
+            Pagados <span id="tabCountCompleted" class="ml-1 rounded-full bg-[#4ADE80]/40 px-1.5 py-0.5 text-[10px] text-[#0F0F0F]">0</span>
+          </button>
+          <button type="button" data-filter="all" class="filter-tab rounded-xl border-2 border-transparent px-3.5 py-1.5 text-xs font-bold text-slate-600 transition hover:border-[#0F0F0F] hover:bg-white">
+            Todos <span id="tabCountAll" class="ml-1 rounded-full bg-slate-200 px-1.5 py-0.5 text-[10px] text-slate-800">0</span>
+          </button>
         </div>
 
-        <!-- Dynamic Content Area -->
-        <div id="itemsContainer"></div>
+        <div class="flex items-center gap-2.5">
+          <div class="relative flex-1 sm:w-56">
+            <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"></i>
+            <input id="inputSearch" type="text" placeholder="Buscar producto..." class="nb-input w-full rounded-xl py-1.5 pl-9 pr-3 text-xs font-semibold text-[#0F0F0F] placeholder:text-slate-400" />
+          </div>
 
+          <div class="flex items-center gap-1 rounded-xl border-2 border-[#0F0F0F] bg-[#FAF8F5] p-1">
+            <button id="btnViewCards" type="button" class="view-btn rounded-lg bg-[#0F0F0F] p-1.5 text-white transition" title="Vista en tarjetas">
+              <i data-lucide="layout-grid" class="h-4 w-4"></i>
+            </button>
+            <button id="btnViewTable" type="button" class="view-btn rounded-lg p-1.5 text-slate-600 transition hover:text-[#0F0F0F]" title="Vista en tabla formulada">
+              <i data-lucide="table" class="h-4 w-4"></i>
+            </button>
+          </div>
+        </div>
       </div>
+
+      <!-- Dynamic Content Area -->
+      <div id="itemsContainer"></div>
+
     </section>
   </main>
 
+  <!-- Modal: Add / Edit Purchase (Triggered by "+ Nueva Compra" or Edit) -->
+  <div id="purchaseModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
+    <div class="nb-card max-h-[92vh] w-full max-w-md overflow-y-auto bg-[#FAF8F5] p-5 sm:p-6">
+      <div class="mb-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[#0F0F0F] bg-[#FACC15] text-[#0F0F0F]">
+            <i data-lucide="calculator" class="h-4 w-4 stroke-[2.4]"></i>
+          </span>
+          <div>
+            <h2 id="formTitle" class="text-base font-black text-[#0F0F0F]">Nueva compra</h2>
+            <p class="text-xs font-medium text-slate-600">Cálculo automático a 0% interés</p>
+          </div>
+        </div>
+        <button id="btnClosePurchaseModal" type="button" class="nb-btn flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[#0F0F0F]" title="Cerrar">
+          <i data-lucide="x" class="h-4 w-4 stroke-[2.5]"></i>
+        </button>
+      </div>
+
+      <form id="purchaseForm" class="space-y-4">
+        <input type="hidden" id="editId" value="" />
+
+        <div>
+          <label for="inputProduct" class="mb-1 block text-xs font-extrabold text-[#0F0F0F]">Producto o compra</label>
+          <input id="inputProduct" type="text" required maxlength="60" placeholder="Ej: Televisor, iPhone, Tenis..." class="nb-input w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-[#0F0F0F]" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="inputCategory" class="mb-1 block text-xs font-extrabold text-[#0F0F0F]">Categoría</label>
+            <select id="inputCategory" class="nb-input w-full rounded-xl px-3 py-2.5 text-sm font-semibold text-[#0F0F0F]">
+              <option value="💻 Tecnología">💻 Tecnología</option>
+              <option value="🏠 Hogar">🏠 Hogar</option>
+              <option value="👕 Ropa">👕 Ropa</option>
+              <option value="✈️ Viajes">✈️ Viajes</option>
+              <option value="🛒 Mercado">🛒 Mercado</option>
+              <option value="✨ Otro">✨ Otro</option>
+            </select>
+          </div>
+          <div>
+            <label for="inputMerchant" class="mb-1 block text-xs font-extrabold text-[#0F0F0F]">Comercio (opcional)</label>
+            <input id="inputMerchant" type="text" maxlength="40" placeholder="Ej: Alkosto, Éxito..." class="nb-input w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-[#0F0F0F]" />
+          </div>
+        </div>
+
+        <div>
+          <div class="mb-1 flex items-center justify-between">
+            <label for="inputTotal" class="text-xs font-extrabold text-[#0F0F0F]">Valor total (COP)</label>
+            <button type="button" id="btnQuickMillion" class="rounded-md border border-[#0F0F0F] bg-[#FDE68A] px-2 py-0.5 text-[11px] font-bold text-[#0F0F0F] hover:bg-[#FACC15]">Ej: $1.000.000</button>
+          </div>
+          <div class="relative">
+            <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-black text-slate-500">$</span>
+            <input id="inputTotal" type="number" min="1000" step="any" required placeholder="1000000" class="nb-input tabular-nums w-full rounded-xl py-2.5 pl-8 pr-3.5 text-sm font-bold text-[#0F0F0F]" />
+          </div>
+        </div>
+
+        <div>
+          <div class="mb-1.5 flex items-center justify-between">
+            <label for="inputInstallments" class="text-xs font-extrabold text-[#0F0F0F]">Número de cuotas (0% interés)</label>
+            <span class="text-[11px] font-semibold text-slate-500">Máx. 48</span>
+          </div>
+          <div class="mb-2.5 flex flex-wrap gap-1.5" id="quickInstallments">
+            <button type="button" data-q="3" class="q-pill rounded-lg border-2 border-[#0F0F0F] bg-white px-2.5 py-1 text-xs font-bold text-[#0F0F0F]">3</button>
+            <button type="button" data-q="6" class="q-pill rounded-lg border-2 border-[#0F0F0F] bg-white px-2.5 py-1 text-xs font-bold text-[#0F0F0F]">6</button>
+            <button type="button" data-q="12" class="q-pill rounded-lg border-2 border-[#0F0F0F] bg-[#FACC15] px-2.5 py-1 text-xs font-extrabold text-[#0F0F0F]">12</button>
+            <button type="button" data-q="18" class="q-pill rounded-lg border-2 border-[#0F0F0F] bg-white px-2.5 py-1 text-xs font-bold text-[#0F0F0F]">18</button>
+            <button type="button" data-q="24" class="q-pill rounded-lg border-2 border-[#0F0F0F] bg-white px-2.5 py-1 text-xs font-bold text-[#0F0F0F]">24</button>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <input id="inputInstallments" type="number" min="1" max="48" value="12" required class="nb-input tabular-nums w-full rounded-xl px-3.5 py-2 text-sm font-bold text-[#0F0F0F]" />
+              <span class="mt-1 block text-[11px] font-semibold text-slate-500">Total cuotas</span>
+            </div>
+            <div>
+              <input id="inputPaid" type="number" min="0" max="48" value="0" required class="nb-input tabular-nums w-full rounded-xl px-3.5 py-2 text-sm font-bold text-[#0F0F0F]" />
+              <span class="mt-1 block text-[11px] font-semibold text-slate-500">Cuotas ya pagadas</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Formulated Preview Box -->
+        <div class="nb-card-sm bg-[#E0E7FF] p-4">
+          <div class="flex items-center justify-between text-xs font-extrabold text-[#0F0F0F]">
+            <span>Cálculo automático</span>
+            <span class="rounded-full border border-[#0F0F0F] bg-[#4ADE80] px-2 py-0.5 text-[10px] font-black">SIN INTERESES</span>
+          </div>
+          <div class="mt-2.5 flex items-baseline justify-between">
+            <span class="text-xs font-semibold text-slate-700">Valor de cada cuota:</span>
+            <span id="previewInstallmentValue" class="tabular-nums text-2xl font-black text-[#0F0F0F]">$0</span>
+          </div>
+          <div class="mt-2 grid grid-cols-2 gap-2 border-t-2 border-[#0F0F0F]/15 pt-2 text-xs font-semibold">
+            <div>
+              <span class="text-slate-600">Cuotas que debes:</span>
+              <strong id="previewRemaining" class="tabular-nums ml-1 text-[#0F0F0F]">12</strong>
+            </div>
+            <div class="text-right">
+              <span class="text-slate-600">Saldo:</span>
+              <strong id="previewBalance" class="tabular-nums ml-1 text-[#0F0F0F]">$0</strong>
+            </div>
+          </div>
+        </div>
+
+        <button id="btnSubmitForm" type="submit" class="nb-btn flex w-full items-center justify-center gap-2 rounded-xl bg-[#4ADE80] px-4 py-3 text-sm font-black text-[#0F0F0F]">
+          <i data-lucide="plus-circle" class="h-4 w-4 stroke-[2.5]"></i>
+          <span id="btnSubmitText">Guardar compra en mi lista</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
   <!-- Confirmation Modal (In-page replacement for confirm) -->
-  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
-    <div class="w-full max-w-sm rounded-2xl bg-white p-5 shadow-2xl">
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
+    <div class="nb-card w-full max-w-sm bg-white p-5">
       <div class="flex items-center gap-3">
-        <div id="modalIconWrap" class="flex h-10 w-10 items-center justify-center rounded-full bg-rose-50 text-rose-600">
-          <i data-lucide="alert-triangle" class="h-5 w-5"></i>
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#0F0F0F] bg-[#FB7185] text-[#0F0F0F]">
+          <i data-lucide="alert-triangle" class="h-5 w-5 stroke-[2.4]"></i>
         </div>
         <div>
-          <h3 id="modalTitle" class="text-sm font-bold text-slate-900">¿Confirmar acción?</h3>
-          <p id="modalDesc" class="mt-0.5 text-xs text-slate-500">Esta acción actualizará tu lista.</p>
+          <h3 id="modalTitle" class="text-sm font-black text-[#0F0F0F]">¿Confirmar acción?</h3>
+          <p id="modalDesc" class="mt-0.5 text-xs font-medium text-slate-600">Esta acción actualizará tu lista.</p>
         </div>
       </div>
-      <div class="mt-5 flex justify-end gap-2">
-        <button id="btnModalCancel" type="button" class="rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Cancelar</button>
-        <button id="btnModalConfirm" type="button" class="rounded-xl bg-rose-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-rose-700">Confirmar</button>
+      <div class="mt-5 flex justify-end gap-2.5">
+        <button id="btnModalCancel" type="button" class="nb-btn rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-[#0F0F0F]">Cancelar</button>
+        <button id="btnModalConfirm" type="button" class="nb-btn rounded-xl bg-[#FB7185] px-3.5 py-2 text-xs font-extrabold text-[#0F0F0F]">Confirmar</button>
       </div>
     </div>
   </div>
 
   <!-- Toast Container -->
-  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 flex translate-y-4 items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white opacity-0 shadow-lg transition-all duration-300">
-    <i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400"></i>
+  <div id="toast" class="nb-card-sm pointer-events-none fixed bottom-5 right-5 z-50 flex translate-y-4 items-center gap-2 bg-[#0F0F0F] px-4 py-2.5 text-xs font-bold text-white opacity-0 transition-all duration-300">
+    <i data-lucide="check-circle-2" class="h-4 w-4 text-[#4ADE80]"></i>
     <span id="toastText">Guardado</span>
   </div>
 
@@ -393,17 +397,25 @@
       }
     ];
 
+    const CATEGORY_STYLE = {
+      '💻 Tecnología': { bg: '#A78BFA', tab: '#A78BFA', icon: 'laptop' },
+      '🏠 Hogar':      { bg: '#FDE68A', tab: '#FACC15', icon: 'home' },
+      '👕 Ropa':       { bg: '#FB7185', tab: '#FB7185', icon: 'shirt' },
+      '✈️ Viajes':     { bg: '#38BDF8', tab: '#38BDF8', icon: 'plane' },
+      '🛒 Mercado':    { bg: '#A3E635', tab: '#A3E635', icon: 'shopping-cart' },
+      '✨ Otro':       { bg: '#4ADE80', tab: '#4ADE80', icon: 'sparkles' }
+    };
+
     let state = {
       purchases: [],
-      filter: 'pending', // 'pending' | 'completed' | 'all'
-      view: 'cards',     // 'cards' | 'table'
+      filter: 'pending',
+      view: 'cards',
       search: ''
     };
 
     let chartInstance = null;
     let modalCallback = null;
 
-    // Formatting helpers (Colombian Peso COP)
     function formatCOP(value) {
       const safe = Number.isFinite(value) ? value : 0;
       return new Intl.NumberFormat('es-CO', {
@@ -422,7 +434,6 @@
         .replace(/'/g, '&#39;');
     }
 
-    // Core calculation (0% interest)
     function calcMetrics(item) {
       const total = Math.max(0, Number(item.totalValue) || 0);
       const cuotas = Math.max(1, parseInt(item.totalInstallments, 10) || 1);
@@ -434,17 +445,7 @@
       const progressPct = Math.round((pagadas / cuotas) * 100);
       const isCompleted = faltantes === 0;
 
-      return {
-        total,
-        cuotas,
-        pagadas,
-        faltantes,
-        valorCuota,
-        totalPagado,
-        saldoPendiente,
-        progressPct,
-        isCompleted
-      };
+      return { total, cuotas, pagadas, faltantes, valorCuota, totalPagado, saldoPendiente, progressPct, isCompleted };
     }
 
     function loadState() {
@@ -457,24 +458,19 @@
             return;
           }
         }
-      } catch (e) {
-        // Fallback to default data if storage is unavailable
-      }
+      } catch (e) {}
       state.purchases = JSON.parse(JSON.stringify(DEFAULT_DATA));
     }
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state.purchases));
-      } catch (e) {
-        // Ignore storage errors in restricted environments
-      }
+      } catch (e) {}
     }
 
     function showToast(msg) {
       const toast = document.getElementById('toast');
-      const toastText = document.getElementById('toastText');
-      toastText.textContent = msg;
+      document.getElementById('toastText').textContent = msg;
       toast.classList.remove('opacity-0', 'translate-y-4');
       toast.classList.add('opacity-100', 'translate-y-0');
       clearTimeout(window._toastTimer);
@@ -482,6 +478,30 @@
         toast.classList.add('opacity-0', 'translate-y-4');
         toast.classList.remove('opacity-100', 'translate-y-0');
       }, 2400);
+    }
+
+    function openPurchaseModal() {
+      const modal = document.getElementById('purchaseModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      updateFormPreview();
+    }
+
+    function closePurchaseModal() {
+      const modal = document.getElementById('purchaseModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      resetFormFields();
+    }
+
+    function resetFormFields() {
+      document.getElementById('purchaseForm').reset();
+      document.getElementById('editId').value = '';
+      document.getElementById('inputInstallments').value = 12;
+      document.getElementById('inputPaid').value = 0;
+      document.getElementById('formTitle').textContent = 'Nueva compra';
+      document.getElementById('btnSubmitText').textContent = 'Guardar compra en mi lista';
+      updateFormPreview();
     }
 
     function openConfirmModal(title, desc, confirmLabel, onConfirm) {
@@ -503,15 +523,10 @@
 
     function triggerConfetti() {
       if (typeof confetti === 'function') {
-        confetti({
-          particleCount: 55,
-          spread: 65,
-          origin: { y: 0.7 }
-        });
+        confetti({ particleCount: 55, spread: 65, origin: { y: 0.7 } });
       }
     }
 
-    // Live preview in form
     function updateFormPreview() {
       const total = Math.max(0, parseFloat(document.getElementById('inputTotal').value) || 0);
       const cuotas = Math.max(1, Math.min(48, parseInt(document.getElementById('inputInstallments').value, 10) || 1));
@@ -529,18 +544,16 @@
       document.getElementById('previewRemaining').textContent = faltantes;
       document.getElementById('previewBalance').textContent = formatCOP(saldo);
 
-      // Highlight quick installment pills
       document.querySelectorAll('.q-pill').forEach(btn => {
         const q = parseInt(btn.dataset.q, 10);
         if (q === cuotas) {
-          btn.className = 'q-pill rounded-lg border border-indigo-500 bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 transition';
+          btn.className = 'q-pill rounded-lg border-2 border-[#0F0F0F] bg-[#FACC15] px-2.5 py-1 text-xs font-extrabold text-[#0F0F0F]';
         } else {
-          btn.className = 'q-pill rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 transition hover:border-indigo-300 hover:text-indigo-600';
+          btn.className = 'q-pill rounded-lg border-2 border-[#0F0F0F] bg-white px-2.5 py-1 text-xs font-bold text-[#0F0F0F] hover:bg-slate-100';
         }
       });
     }
 
-    // Mutations
     function payOneInstallment(id) {
       const item = state.purchases.find(p => p.id === id);
       if (!item) return;
@@ -619,20 +632,7 @@
 
       document.getElementById('formTitle').textContent = 'Editar compra';
       document.getElementById('btnSubmitText').textContent = 'Actualizar compra';
-      document.getElementById('btnCancelEdit').classList.remove('hidden');
-      updateFormPreview();
-      document.getElementById('formPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function cancelEdit() {
-      document.getElementById('purchaseForm').reset();
-      document.getElementById('editId').value = '';
-      document.getElementById('inputInstallments').value = 12;
-      document.getElementById('inputPaid').value = 0;
-      document.getElementById('formTitle').textContent = 'Agregar compra';
-      document.getElementById('btnSubmitText').textContent = 'Guardar compra en mi lista';
-      document.getElementById('btnCancelEdit').classList.add('hidden');
-      updateFormPreview();
+      openPurchaseModal();
     }
 
     function deletePurchase(id) {
@@ -644,7 +644,6 @@
         'Eliminar',
         () => {
           state.purchases = state.purchases.filter(p => p.id !== id);
-          if (document.getElementById('editId').value === id) cancelEdit();
           saveState();
           renderAll();
           showToast('Compra eliminada.');
@@ -652,36 +651,6 @@
       );
     }
 
-    function exportCSV() {
-      const headers = ['Producto', 'Comercio', 'Categoria', 'Valor Total (COP)', 'Numero de Cuotas', 'Cuotas Pagadas', 'Cuotas que Debo', 'Valor Cuota (COP)', 'Saldo Pendiente (COP)'];
-      const rows = state.purchases.map(item => {
-        const m = calcMetrics(item);
-        return [
-          `"${(item.product || '').replace(/"/g, '""')}"`,
-          `"${(item.merchant || '').replace(/"/g, '""')}"`,
-          `"${(item.category || '').replace(/"/g, '""')}"`,
-          Math.round(m.total),
-          m.cuotas,
-          m.pagadas,
-          m.faltantes,
-          Math.round(m.valorCuota),
-          Math.round(m.saldoPendiente)
-        ].join(',');
-      });
-      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'control_tarjeta_cuotas.csv';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Archivo CSV descargado.');
-    }
-
-    // Rendering
     function renderSummaryAndChart() {
       let totalOriginal = 0;
       let totalPaid = 0;
@@ -689,7 +658,6 @@
       let monthlyDue = 0;
       let pendingCount = 0;
       let completedCount = 0;
-      let remainingInstallments = 0;
 
       state.purchases.forEach(item => {
         const m = calcMetrics(item);
@@ -701,7 +669,6 @@
         } else {
           pendingCount++;
           monthlyDue += m.valorCuota;
-          remainingInstallments += m.faltantes;
         }
       });
 
@@ -712,13 +679,10 @@
       document.getElementById('heroTotalOriginal').textContent = formatCOP(totalOriginal);
       document.getElementById('heroProgressPct').textContent = `${pct}%`;
       document.getElementById('heroProgressBar').style.width = `${pct}%`;
-      document.getElementById('heroMonthlyDue').innerHTML = `${formatCOP(monthlyDue)} <span class="text-xs font-normal text-indigo-200">/ mes</span>`;
+      document.getElementById('heroMonthlyDue').innerHTML = `${formatCOP(monthlyDue)} <span class="text-xs font-medium text-zinc-400">/ mes</span>`;
 
-      const payAllBtn = document.getElementById('btnPayAllMonth');
-      payAllBtn.disabled = pendingCount === 0;
-
+      document.getElementById('btnPayAllMonth').disabled = pendingCount === 0;
       document.getElementById('kpiPendingCount').textContent = pendingCount;
-      document.getElementById('kpiRemainingInstallments').textContent = remainingInstallments;
       document.getElementById('kpiCompletedCount').textContent = completedCount;
 
       document.getElementById('tabCountPending').textContent = pendingCount;
@@ -733,7 +697,7 @@
       if (!canvas || typeof Chart === 'undefined') return;
 
       const items = state.purchases.slice(0, 7);
-      const labels = items.map(i => i.product.length > 16 ? i.product.slice(0, 15) + '…' : i.product);
+      const labels = items.map(i => i.product.length > 15 ? i.product.slice(0, 14) + '…' : i.product);
       const paidData = items.map(i => Math.round(calcMetrics(i).totalPagado));
       const debtData = items.map(i => Math.round(calcMetrics(i).saldoPendiente));
 
@@ -753,13 +717,17 @@
             {
               label: 'Pagado',
               data: paidData,
-              backgroundColor: '#10b981',
+              backgroundColor: '#4ADE80',
+              borderColor: '#0F0F0F',
+              borderWidth: 1.5,
               borderRadius: 6
             },
             {
               label: 'Por pagar',
               data: debtData,
-              backgroundColor: '#6366f1',
+              backgroundColor: '#A78BFA',
+              borderColor: '#0F0F0F',
+              borderWidth: 1.5,
               borderRadius: 6
             }
           ]
@@ -771,7 +739,7 @@
             legend: {
               position: 'top',
               align: 'end',
-              labels: { boxWidth: 10, usePointStyle: true, font: { size: 11 } }
+              labels: { boxWidth: 12, usePointStyle: true, font: { size: 11, weight: 'bold' }, color: '#0F0F0F' }
             },
             tooltip: {
               callbacks: {
@@ -780,12 +748,13 @@
             }
           },
           scales: {
-            x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } },
+            x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11, weight: '600' }, color: '#0F0F0F' } },
             y: {
               stacked: true,
               border: { display: false },
               ticks: {
-                font: { size: 10 },
+                font: { size: 10, weight: '600' },
+                color: '#475569',
                 callback: (v) => v >= 1000000 ? `$${(v / 1000000).toFixed(1)}M` : v >= 1000 ? `$${Math.round(v / 1000)}k` : `$${v}`
               }
             }
@@ -819,12 +788,12 @@
           ? 'Aún no tienes compras completadas al 100%.'
           : 'No se encontraron compras con ese filtro.';
         container.innerHTML = `
-          <div class="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
-            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+          <div class="nb-card flex flex-col items-center justify-center bg-white px-6 py-12 text-center">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-[#0F0F0F] bg-[#FACC15] text-[#0F0F0F]">
               <i data-lucide="sparkles" class="h-6 w-6"></i>
             </div>
-            <p class="mt-3 text-sm font-bold text-slate-800">${emptyMsg}</p>
-            <p class="mt-1 text-xs text-slate-500">Agrega una nueva compra a 0% interés desde el panel izquierdo.</p>
+            <p class="mt-3 text-sm font-black text-[#0F0F0F]">${emptyMsg}</p>
+            <p class="mt-1 text-xs font-medium text-slate-600">Toca el botón <strong>+ Nueva Compra</strong> arriba a la derecha para agregar una.</p>
           </div>
         `;
         if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -843,6 +812,7 @@
     function renderCardsView(container, items) {
       const html = items.map(item => {
         const m = calcMetrics(item);
+        const catStyle = CATEGORY_STYLE[item.category] || CATEGORY_STYLE['✨ Otro'];
         const maxDots = Math.min(m.cuotas, 24);
         let dotsHtml = '';
 
@@ -852,121 +822,129 @@
             dotsHtml += `
               <button type="button" data-action="set-paid" data-id="${item.id}" data-step="${i}"
                 title="Marcar ${i} de ${m.cuotas} cuotas pagadas"
-                class="dot-step h-2.5 flex-1 min-w-[10px] max-w-[26px] rounded-full ${isPaid ? 'bg-emerald-500' : 'bg-slate-200 hover:bg-indigo-300'}">
+                class="dot-step h-3 flex-1 min-w-[10px] max-w-[26px] rounded-full ${isPaid ? 'bg-[#4ADE80]' : 'bg-slate-200 hover:bg-[#FACC15]'}">
               </button>
             `;
           }
         } else {
           dotsHtml = `
-            <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
-              <div class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width: ${m.progressPct}%"></div>
+            <div class="h-3 w-full overflow-hidden rounded-full border-2 border-[#0F0F0F] bg-slate-100">
+              <div class="h-full bg-[#4ADE80] transition-all duration-300" style="width: ${m.progressPct}%"></div>
             </div>
           `;
         }
 
         const badge = m.isCompleted
-          ? `<span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-200">Pagado 100%</span>`
-          : `<span class="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-700 ring-1 ring-amber-200">Debes ${m.faltantes} cuota${m.faltantes === 1 ? '' : 's'}</span>`;
+          ? `<span class="rounded-full border border-[#0F0F0F] bg-[#4ADE80] px-2.5 py-0.5 text-[11px] font-extrabold text-[#0F0F0F]">Pagado 100%</span>`
+          : `<span class="rounded-full border border-[#0F0F0F] bg-[#FDE68A] px-2.5 py-0.5 text-[11px] font-extrabold text-[#0F0F0F]">Debes ${m.faltantes} cuota${m.faltantes === 1 ? '' : 's'}</span>`;
 
         return `
-          <article class="rounded-3xl border ${m.isCompleted ? 'border-emerald-200/80 bg-emerald-50/20' : 'border-slate-200/90 bg-white'} p-5 shadow-sm transition hover:shadow-md">
-            <div class="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700">${escapeHtml(item.category || '✨ Otro')}</span>
-                  ${item.merchant ? `<span class="text-xs font-medium text-slate-500">· ${escapeHtml(item.merchant)}</span>` : ''}
-                  ${badge}
+          <div class="pt-3">
+            <!-- Folder Tab inspired by reference design -->
+            <div class="ml-4 inline-block h-3.5 w-24 rounded-t-lg border-x-2 border-t-2 border-[#0F0F0F]" style="background-color: ${catStyle.tab}"></div>
+            <article class="nb-card bg-white p-5">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-start gap-3">
+                  <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-[#0F0F0F] text-[#0F0F0F]" style="background-color: ${catStyle.bg}">
+                    <i data-lucide="${catStyle.icon}" class="h-5 w-5 stroke-[2.2]"></i>
+                  </div>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      ${badge}
+                      ${item.merchant ? `<span class="text-xs font-bold text-slate-500">· ${escapeHtml(item.merchant)}</span>` : ''}
+                    </div>
+                    <h3 class="mt-1 text-base font-black text-[#0F0F0F]">${escapeHtml(item.product)}</h3>
+                  </div>
                 </div>
-                <h3 class="mt-1.5 text-base font-bold text-slate-900">${escapeHtml(item.product)}</h3>
+
+                <div class="flex items-center gap-1">
+                  <button type="button" data-action="edit" data-id="${item.id}" class="rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-[#0F0F0F]" title="Editar">
+                    <i data-lucide="pencil" class="h-4 w-4"></i>
+                  </button>
+                  <button type="button" data-action="delete" data-id="${item.id}" class="rounded-lg p-1.5 text-slate-500 transition hover:bg-rose-100 hover:text-rose-700" title="Eliminar">
+                    <i data-lucide="trash-2" class="h-4 w-4"></i>
+                  </button>
+                </div>
               </div>
 
-              <div class="flex items-center gap-1">
-                <button type="button" data-action="edit" data-id="${item.id}" class="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-indigo-600" title="Editar">
-                  <i data-lucide="pencil" class="h-4 w-4"></i>
-                </button>
-                <button type="button" data-action="delete" data-id="${item.id}" class="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600" title="Eliminar">
-                  <i data-lucide="trash-2" class="h-4 w-4"></i>
-                </button>
+              <!-- 6 Core Formulated Fields -->
+              <div class="mt-4 grid grid-cols-3 gap-2 rounded-xl border-2 border-[#0F0F0F] bg-[#FAF8F5] p-3 sm:grid-cols-5">
+                <div>
+                  <p class="text-[10px] font-bold uppercase text-slate-500">Valor total</p>
+                  <p class="tabular-nums text-xs font-black text-[#0F0F0F] sm:text-sm">${formatCOP(m.total)}</p>
+                </div>
+                <div>
+                  <p class="text-[10px] font-bold uppercase text-slate-500">Valor cuota</p>
+                  <p class="tabular-nums text-xs font-black text-indigo-700 sm:text-sm">${formatCOP(m.valorCuota)}</p>
+                </div>
+                <div>
+                  <p class="text-[10px] font-bold uppercase text-slate-500">N° cuotas</p>
+                  <p class="tabular-nums text-xs font-black text-[#0F0F0F] sm:text-sm">${m.cuotas}</p>
+                </div>
+                <div>
+                  <p class="text-[10px] font-bold uppercase text-slate-500">Pagadas</p>
+                  <p class="tabular-nums text-xs font-black text-emerald-700 sm:text-sm">${m.pagadas}</p>
+                </div>
+                <div class="col-span-2 sm:col-span-1">
+                  <p class="text-[10px] font-bold uppercase text-slate-500">Que debo</p>
+                  <p class="tabular-nums text-xs font-black ${m.faltantes > 0 ? 'text-amber-700' : 'text-emerald-700'} sm:text-sm">${m.faltantes}</p>
+                </div>
               </div>
-            </div>
 
-            <!-- 6 Core Formulated Fields -->
-            <div class="mt-4 grid grid-cols-2 gap-2.5 rounded-2xl bg-slate-50/90 p-3.5 sm:grid-cols-5">
-              <div>
-                <p class="text-[11px] font-medium text-slate-500">Valor total</p>
-                <p class="tabular-nums text-sm font-bold text-slate-900">${formatCOP(m.total)}</p>
+              <!-- Interactive Dot Progress -->
+              <div class="mt-4">
+                <div class="mb-1.5 flex items-center justify-between text-xs font-semibold">
+                  <span class="text-slate-600">Cuotas (${m.pagadas}/${m.cuotas})</span>
+                  <span class="tabular-nums font-extrabold text-[#0F0F0F]">Saldo: ${formatCOP(m.saldoPendiente)}</span>
+                </div>
+                <div class="flex items-center gap-1">${dotsHtml}</div>
               </div>
-              <div>
-                <p class="text-[11px] font-medium text-slate-500">Valor cuota</p>
-                <p class="tabular-nums text-sm font-extrabold text-indigo-600">${formatCOP(m.valorCuota)}</p>
-              </div>
-              <div>
-                <p class="text-[11px] font-medium text-slate-500">N° cuotas</p>
-                <p class="tabular-nums text-sm font-bold text-slate-900">${m.cuotas}</p>
-              </div>
-              <div>
-                <p class="text-[11px] font-medium text-slate-500">Pagadas</p>
-                <p class="tabular-nums text-sm font-bold text-emerald-600">${m.pagadas}</p>
-              </div>
-              <div class="col-span-2 sm:col-span-1">
-                <p class="text-[11px] font-medium text-slate-500">Cuotas que debo</p>
-                <p class="tabular-nums text-sm font-bold ${m.faltantes > 0 ? 'text-amber-600' : 'text-emerald-600'}">${m.faltantes}</p>
-              </div>
-            </div>
 
-            <!-- Interactive Dot Progress -->
-            <div class="mt-4">
-              <div class="mb-1.5 flex items-center justify-between text-xs">
-                <span class="font-medium text-slate-500">Toca una cuota o usa los botones (${m.pagadas}/${m.cuotas})</span>
-                <span class="tabular-nums font-bold text-slate-700">Saldo: ${formatCOP(m.saldoPendiente)}</span>
+              <!-- Action Controls -->
+              <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t-2 border-slate-100 pt-3.5">
+                <div class="flex items-center gap-2">
+                  <button type="button" data-action="undo" data-id="${item.id}" ${m.pagadas === 0 ? 'disabled' : ''}
+                    class="nb-btn inline-flex items-center gap-1 rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-[#0F0F0F]">
+                    <i data-lucide="minus" class="h-3.5 w-3.5 stroke-[2.5]"></i>
+                    <span>Restar 1</span>
+                  </button>
+                  <button type="button" data-action="pay" data-id="${item.id}" ${m.isCompleted ? 'disabled' : ''}
+                    class="nb-btn inline-flex items-center gap-1.5 rounded-xl ${m.isCompleted ? 'bg-slate-200' : 'bg-[#4ADE80]'} px-4 py-1.5 text-xs font-extrabold text-[#0F0F0F]">
+                    <i data-lucide="check" class="h-3.5 w-3.5 stroke-[2.6]"></i>
+                    <span>${m.isCompleted ? '¡Completado!' : 'Pagar 1 cuota'}</span>
+                  </button>
+                </div>
+                <span class="tabular-nums text-xs font-extrabold text-slate-600">${m.progressPct}% pagado</span>
               </div>
-              <div class="flex items-center gap-1">${dotsHtml}</div>
-            </div>
-
-            <!-- Action Controls -->
-            <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3.5">
-              <div class="flex items-center gap-2">
-                <button type="button" data-action="undo" data-id="${item.id}" ${m.pagadas === 0 ? 'disabled' : ''}
-                  class="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40">
-                  <i data-lucide="minus" class="h-3.5 w-3.5"></i>
-                  <span>Restar 1</span>
-                </button>
-                <button type="button" data-action="pay" data-id="${item.id}" ${m.isCompleted ? 'disabled' : ''}
-                  class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 active:scale-95 disabled:cursor-not-allowed disabled:bg-slate-300">
-                  <i data-lucide="check" class="h-3.5 w-3.5"></i>
-                  <span>${m.isCompleted ? '¡Completado!' : 'Pagar 1 cuota'}</span>
-                </button>
-              </div>
-              <span class="tabular-nums text-xs font-semibold text-slate-500">${m.progressPct}% pagado</span>
-            </div>
-          </article>
+            </article>
+          </div>
         `;
       }).join('');
 
-      container.innerHTML = `<div class="space-y-4">${html}</div>`;
+      container.innerHTML = `<div class="grid grid-cols-1 gap-5 md:grid-cols-2">${html}</div>`;
     }
 
     function renderTableView(container, items) {
       const rowsHtml = items.map(item => {
         const m = calcMetrics(item);
         return `
-          <tr class="border-b border-slate-100 transition hover:bg-slate-50/80">
+          <tr class="border-b border-slate-200 transition hover:bg-[#FAF8F5]">
             <td class="px-3.5 py-3">
-              <div class="font-bold text-slate-900">${escapeHtml(item.product)}</div>
-              <div class="text-[11px] text-slate-500">${escapeHtml(item.category || '')} ${item.merchant ? '· ' + escapeHtml(item.merchant) : ''}</div>
+              <div class="font-extrabold text-[#0F0F0F]">${escapeHtml(item.product)}</div>
+              <div class="text-[11px] font-medium text-slate-500">${escapeHtml(item.category || '')} ${item.merchant ? '· ' + escapeHtml(item.merchant) : ''}</div>
             </td>
-            <td class="tabular-nums px-3 py-3 text-right font-semibold text-slate-800">${formatCOP(m.total)}</td>
-            <td class="tabular-nums px-3 py-3 text-center font-semibold text-slate-700">${m.cuotas}</td>
-            <td class="tabular-nums px-3 py-3 text-center font-bold text-emerald-600">${m.pagadas}</td>
-            <td class="tabular-nums px-3 py-3 text-center font-bold ${m.faltantes > 0 ? 'text-amber-600' : 'text-emerald-600'}">${m.faltantes}</td>
-            <td class="tabular-nums px-3 py-3 text-right font-extrabold text-indigo-600">${formatCOP(m.valorCuota)}</td>
-            <td class="tabular-nums px-3 py-3 text-right font-semibold text-slate-700">${formatCOP(m.saldoPendiente)}</td>
+            <td class="tabular-nums px-3 py-3 text-right font-bold text-[#0F0F0F]">${formatCOP(m.total)}</td>
+            <td class="tabular-nums px-3 py-3 text-center font-bold text-slate-700">${m.cuotas}</td>
+            <td class="tabular-nums px-3 py-3 text-center font-extrabold text-emerald-700">${m.pagadas}</td>
+            <td class="tabular-nums px-3 py-3 text-center font-extrabold ${m.faltantes > 0 ? 'text-amber-700' : 'text-emerald-700'}">${m.faltantes}</td>
+            <td class="tabular-nums px-3 py-3 text-right font-black text-indigo-700">${formatCOP(m.valorCuota)}</td>
+            <td class="tabular-nums px-3 py-3 text-right font-bold text-[#0F0F0F]">${formatCOP(m.saldoPendiente)}</td>
             <td class="px-3 py-3">
-              <div class="flex items-center justify-end gap-1">
-                <button type="button" data-action="undo" data-id="${item.id}" ${m.pagadas === 0 ? 'disabled' : ''} class="rounded-lg border border-slate-200 px-2 py-1 text-xs font-bold text-slate-600 hover:bg-slate-100 disabled:opacity-35" title="Restar 1 cuota">-1</button>
-                <button type="button" data-action="pay" data-id="${item.id}" ${m.isCompleted ? 'disabled' : ''} class="rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 disabled:bg-slate-300" title="Pagar 1 cuota">+1</button>
-                <button type="button" data-action="edit" data-id="${item.id}" class="rounded-lg p-1.5 text-slate-400 hover:text-indigo-600" title="Editar"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button>
-                <button type="button" data-action="delete" data-id="${item.id}" class="rounded-lg p-1.5 text-slate-400 hover:text-rose-600" title="Eliminar"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>
+              <div class="flex items-center justify-end gap-1.5">
+                <button type="button" data-action="undo" data-id="${item.id}" ${m.pagadas === 0 ? 'disabled' : ''} class="nb-btn rounded-lg bg-white px-2 py-1 text-xs font-extrabold text-[#0F0F0F]" title="Restar 1 cuota">-1</button>
+                <button type="button" data-action="pay" data-id="${item.id}" ${m.isCompleted ? 'disabled' : ''} class="nb-btn rounded-lg bg-[#4ADE80] px-2.5 py-1 text-xs font-extrabold text-[#0F0F0F]" title="Pagar 1 cuota">+1</button>
+                <button type="button" data-action="edit" data-id="${item.id}" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-200 hover:text-[#0F0F0F]" title="Editar"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button>
+                <button type="button" data-action="delete" data-id="${item.id}" class="rounded-lg p-1.5 text-slate-500 hover:bg-rose-100 hover:text-rose-700" title="Eliminar"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>
               </div>
             </td>
           </tr>
@@ -974,10 +952,10 @@
       }).join('');
 
       container.innerHTML = `
-        <div class="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm">
+        <div class="nb-card overflow-hidden bg-white">
           <div class="overflow-x-auto">
             <table class="w-full min-w-[720px] text-left text-xs">
-              <thead class="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <thead class="border-b-2 border-[#0F0F0F] bg-[#FDE68A] text-[11px] font-black uppercase tracking-wider text-[#0F0F0F]">
                 <tr>
                   <th class="px-3.5 py-3">Producto</th>
                   <th class="px-3 py-3 text-right">Valor Total</th>
@@ -1001,14 +979,25 @@
       renderItems();
     }
 
-    // Event Wiring
     document.addEventListener('DOMContentLoaded', () => {
       loadState();
       renderAll();
       updateFormPreview();
       if (typeof lucide !== 'undefined') lucide.createIcons();
 
-      // Form inputs live calculation
+      // Open/close New Purchase Modal
+      document.getElementById('btnOpenNewModal').addEventListener('click', () => {
+        resetFormFields();
+        openPurchaseModal();
+        setTimeout(() => document.getElementById('inputProduct').focus(), 80);
+      });
+
+      document.getElementById('btnClosePurchaseModal').addEventListener('click', closePurchaseModal);
+
+      document.getElementById('purchaseModal').addEventListener('click', (e) => {
+        if (e.target.id === 'purchaseModal') closePurchaseModal();
+      });
+
       ['inputTotal', 'inputInstallments', 'inputPaid'].forEach(id => {
         document.getElementById(id).addEventListener('input', updateFormPreview);
       });
@@ -1047,7 +1036,6 @@
           if (idx !== -1) {
             state.purchases[idx] = { id: editId, product, category, merchant, totalValue, totalInstallments, paidInstallments };
           }
-          cancelEdit();
           showToast('Compra actualizada.');
         } else {
           state.purchases.unshift({
@@ -1059,19 +1047,14 @@
             totalInstallments,
             paidInstallments
           });
-          document.getElementById('purchaseForm').reset();
-          document.getElementById('inputInstallments').value = 12;
-          document.getElementById('inputPaid').value = 0;
-          updateFormPreview();
           if (paidInstallments === totalInstallments) triggerConfetti();
-          showToast(`"${product}" agregado con cuota de ${formatCOP(totalValue / totalInstallments)}.`);
+          showToast(`"${product}" agregado (${formatCOP(totalValue / totalInstallments)}/mes).`);
         }
 
         saveState();
         renderAll();
+        closePurchaseModal();
       });
-
-      document.getElementById('btnCancelEdit').addEventListener('click', cancelEdit);
 
       // Filter tabs
       document.querySelectorAll('.filter-tab').forEach(btn => {
@@ -1079,9 +1062,9 @@
           state.filter = btn.dataset.filter;
           document.querySelectorAll('.filter-tab').forEach(b => {
             if (b.dataset.filter === state.filter) {
-              b.className = 'filter-tab rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-slate-900 shadow-sm transition';
+              b.className = 'filter-tab nb-btn rounded-xl bg-[#FACC15] px-3.5 py-1.5 text-xs font-extrabold text-[#0F0F0F]';
             } else {
-              b.className = 'filter-tab rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:text-slate-900';
+              b.className = 'filter-tab rounded-xl border-2 border-transparent px-3.5 py-1.5 text-xs font-bold text-slate-600 transition hover:border-[#0F0F0F] hover:bg-white';
             }
           });
           renderItems();
@@ -1091,25 +1074,23 @@
       // View switcher
       document.getElementById('btnViewCards').addEventListener('click', () => {
         state.view = 'cards';
-        document.getElementById('btnViewCards').className = 'view-btn rounded-lg bg-white px-2.5 py-1.5 text-xs font-semibold text-indigo-600 shadow-sm transition';
-        document.getElementById('btnViewTable').className = 'view-btn rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-500 transition hover:text-slate-800';
+        document.getElementById('btnViewCards').className = 'view-btn rounded-lg bg-[#0F0F0F] p-1.5 text-white transition';
+        document.getElementById('btnViewTable').className = 'view-btn rounded-lg p-1.5 text-slate-600 transition hover:text-[#0F0F0F]';
         renderItems();
       });
 
       document.getElementById('btnViewTable').addEventListener('click', () => {
         state.view = 'table';
-        document.getElementById('btnViewTable').className = 'view-btn rounded-lg bg-white px-2.5 py-1.5 text-xs font-semibold text-indigo-600 shadow-sm transition';
-        document.getElementById('btnViewCards').className = 'view-btn rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-500 transition hover:text-slate-800';
+        document.getElementById('btnViewTable').className = 'view-btn rounded-lg bg-[#0F0F0F] p-1.5 text-white transition';
+        document.getElementById('btnViewCards').className = 'view-btn rounded-lg p-1.5 text-slate-600 transition hover:text-[#0F0F0F]';
         renderItems();
       });
 
-      // Search
       document.getElementById('inputSearch').addEventListener('input', (e) => {
         state.search = e.target.value;
         renderItems();
       });
 
-      // Delegated item actions
       document.getElementById('itemsContainer').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-action]');
         if (!btn) return;
@@ -1121,28 +1102,7 @@
         else if (action === 'set-paid') setExactPaidInstallment(id, parseInt(step, 10));
       });
 
-      // Header & Hero actions
       document.getElementById('btnPayAllMonth').addEventListener('click', payAllPendingOneMonth);
-      document.getElementById('btnExportCsv').addEventListener('click', exportCSV);
-      document.getElementById('btnFocusForm').addEventListener('click', () => {
-        document.getElementById('formPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        document.getElementById('inputProduct').focus();
-      });
-
-      document.getElementById('btnOpenResetModal').addEventListener('click', () => {
-        openConfirmModal(
-          '¿Restaurar ejemplos?',
-          'Se volverán a cargar las 3 compras de ejemplo iniciales.',
-          'Restaurar',
-          () => {
-            state.purchases = JSON.parse(JSON.stringify(DEFAULT_DATA));
-            saveState();
-            renderAll();
-            showToast('Datos de ejemplo restaurados.');
-          }
-        );
-      });
-
       document.getElementById('btnModalCancel').addEventListener('click', closeConfirmModal);
       document.getElementById('btnModalConfirm').addEventListener('click', () => {
         if (typeof modalCallback === 'function') modalCallback();
